@@ -134,6 +134,12 @@ namespace Installer
                 hklm.DeleteSubKeyTree(UninstallKey, false);
             }
 
+            // "start a timer on every sign-in" entry written by the app itself
+            using (var run = Registry.CurrentUser.OpenSubKey(@"Software\Microsoft\Windows\CurrentVersion\Run", true))
+            {
+                run?.DeleteValue("HenGioTatMay", false);
+            }
+
             foreach (string name in PayloadNames())
             {
                 string file = Path.Combine(installDir, name);

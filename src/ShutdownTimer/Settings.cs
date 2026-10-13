@@ -69,6 +69,12 @@ namespace ShutdownTimer
             postponeNumericUpDown.Enabled = warningEnabledCheckBox.Checked;
         }
 
+        private void AutoStartCheckBox_CheckedChanged(object sender, EventArgs e)
+        {
+            autoStartHoursNumericUpDown.Enabled = autoStartCheckBox.Checked;
+            autoStartMinutesNumericUpDown.Enabled = autoStartCheckBox.Checked;
+        }
+
         private void LoadSettings()
         {
             // general controls
@@ -95,6 +101,12 @@ namespace ShutdownTimer
             warningSoundCheckBox.Checked = SettingsProvider.Settings.WarningSound ?? true;
             postponeNumericUpDown.Value = SettingsProvider.Settings.PostponeMinutes ?? 10;
             WarningEnabledCheckBox_CheckedChanged(this, EventArgs.Empty);
+
+            // autostart
+            autoStartCheckBox.Checked = SettingsProvider.Settings.AutoStartEnabled;
+            autoStartHoursNumericUpDown.Value = SettingsProvider.Settings.AutoStartHours;
+            autoStartMinutesNumericUpDown.Value = SettingsProvider.Settings.AutoStartMinutes;
+            AutoStartCheckBox_CheckedChanged(this, EventArgs.Empty);
 
             // advanced settings
             forceIfHungFlagRadioButton.Checked = !SettingsProvider.Settings.ForceIfHungFlag;
@@ -137,6 +149,12 @@ namespace ShutdownTimer
             SettingsProvider.Settings.WarningMinutes = Convert.ToInt32(warningMinutesNumericUpDown.Value);
             SettingsProvider.Settings.WarningSound = warningSoundCheckBox.Checked;
             SettingsProvider.Settings.PostponeMinutes = Convert.ToInt32(postponeNumericUpDown.Value);
+
+            // autostart
+            SettingsProvider.Settings.AutoStartEnabled = autoStartCheckBox.Checked;
+            SettingsProvider.Settings.AutoStartHours = Convert.ToInt32(autoStartHoursNumericUpDown.Value);
+            SettingsProvider.Settings.AutoStartMinutes = Convert.ToInt32(autoStartMinutesNumericUpDown.Value);
+            AutoStart.Apply(SettingsProvider.Settings.AutoStartEnabled, SettingsProvider.Settings.AutoStartHours, SettingsProvider.Settings.AutoStartMinutes);
 
             // advanced settings
             SettingsProvider.Settings.ForceIfHungFlag = forceFlagRadioButton.Checked;

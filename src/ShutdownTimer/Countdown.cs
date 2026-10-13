@@ -456,7 +456,8 @@ namespace ShutdownTimer
             warningShown = true;
 
             // The user just picked a countdown shorter than the warning lead time, so they already know - don't nag.
-            if (Timer.CountdownTimeSpan <= threshold)
+            // Launches from arguments (e.g. autostart at sign-in) still warn: nobody chose the time just now.
+            if (IsUserLaunched && Timer.CountdownTimeSpan <= threshold)
             {
                 ExceptionHandler.Log("Skipping warning: countdown was set shorter than the warning time");
                 return;

@@ -104,6 +104,13 @@
             this.postponeNumericUpDown = new System.Windows.Forms.NumericUpDown();
             this.postponeUnitLabel = new System.Windows.Forms.Label();
             this.warningInfoLabel = new System.Windows.Forms.Label();
+            this.autoStartGroupBox = new System.Windows.Forms.GroupBox();
+            this.autoStartCheckBox = new System.Windows.Forms.CheckBox();
+            this.autoStartTimeLabel = new System.Windows.Forms.Label();
+            this.autoStartHoursNumericUpDown = new System.Windows.Forms.NumericUpDown();
+            this.autoStartColonLabel = new System.Windows.Forms.Label();
+            this.autoStartMinutesNumericUpDown = new System.Windows.Forms.NumericUpDown();
+            this.autoStartInfoLabel = new System.Windows.Forms.Label();
             ((System.ComponentModel.ISupportInitialize)(this.titlebarPictureBox)).BeginInit();
             this.settingsTabControl.SuspendLayout();
             this.tabPage1.SuspendLayout();
@@ -124,6 +131,9 @@
             this.licenseGroupBox.SuspendLayout();
             this.tabPage4.SuspendLayout();
             this.warningGroupBox.SuspendLayout();
+            this.autoStartGroupBox.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.autoStartHoursNumericUpDown)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.autoStartMinutesNumericUpDown)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.warningMinutesNumericUpDown)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.postponeNumericUpDown)).BeginInit();
             this.SuspendLayout();
@@ -877,6 +887,7 @@
             //
             // tabPage4
             //
+            this.tabPage4.Controls.Add(this.autoStartGroupBox);
             this.tabPage4.Controls.Add(this.warningGroupBox);
             this.tabPage4.Location = new System.Drawing.Point(4, 22);
             this.tabPage4.Name = "tabPage4";
@@ -901,7 +912,7 @@
             this.warningGroupBox.Controls.Add(this.warningEnabledCheckBox);
             this.warningGroupBox.Location = new System.Drawing.Point(6, 6);
             this.warningGroupBox.Name = "warningGroupBox";
-            this.warningGroupBox.Size = new System.Drawing.Size(284, 318);
+            this.warningGroupBox.Size = new System.Drawing.Size(284, 270);
             this.warningGroupBox.TabIndex = 600;
             this.warningGroupBox.TabStop = false;
             this.warningGroupBox.Text = "Cảnh báo trước khi hết giờ";
@@ -1013,9 +1024,99 @@
             | System.Windows.Forms.AnchorStyles.Right)));
             this.warningInfoLabel.Location = new System.Drawing.Point(6, 140);
             this.warningInfoLabel.Name = "warningInfoLabel";
-            this.warningInfoLabel.Size = new System.Drawing.Size(272, 170);
+            this.warningInfoLabel.Size = new System.Drawing.Size(272, 124);
             this.warningInfoLabel.TabIndex = 690;
             this.warningInfoLabel.Text = "Khi thời gian còn lại chạm mốc trên, một hộp cảnh báo sẽ hiện nổi trên mọi cửa sổ (kèm thông báo của Windows và âm thanh) để bạn kịp lưu công việc.\r\n\r\nTrong hộp cảnh báo bạn có thể: bấm \"Đã hiểu\", \"Hoãn thêm\" hoặc \"Hủy hẹn giờ\".\r\n\r\nCảnh báo vẫn hoạt động khi bạn đã tắt các thông báo khác.";
+            //
+            // autoStartGroupBox
+            //
+            this.autoStartGroupBox.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.autoStartGroupBox.Controls.Add(this.autoStartInfoLabel);
+            this.autoStartGroupBox.Controls.Add(this.autoStartMinutesNumericUpDown);
+            this.autoStartGroupBox.Controls.Add(this.autoStartColonLabel);
+            this.autoStartGroupBox.Controls.Add(this.autoStartHoursNumericUpDown);
+            this.autoStartGroupBox.Controls.Add(this.autoStartTimeLabel);
+            this.autoStartGroupBox.Controls.Add(this.autoStartCheckBox);
+            this.autoStartGroupBox.Location = new System.Drawing.Point(6, 282);
+            this.autoStartGroupBox.Name = "autoStartGroupBox";
+            this.autoStartGroupBox.Size = new System.Drawing.Size(284, 124);
+            this.autoStartGroupBox.TabIndex = 700;
+            this.autoStartGroupBox.TabStop = false;
+            this.autoStartGroupBox.Text = "Tự hẹn giờ mỗi khi mở máy";
+            //
+            // autoStartCheckBox
+            //
+            this.autoStartCheckBox.AutoSize = true;
+            this.autoStartCheckBox.Location = new System.Drawing.Point(9, 22);
+            this.autoStartCheckBox.Name = "autoStartCheckBox";
+            this.autoStartCheckBox.Size = new System.Drawing.Size(220, 17);
+            this.autoStartCheckBox.TabIndex = 710;
+            this.autoStartCheckBox.Text = "Ngày nào cũng tự tắt máy theo giờ";
+            this.autoStartCheckBox.UseVisualStyleBackColor = true;
+            this.autoStartCheckBox.CheckedChanged += new System.EventHandler(this.AutoStartCheckBox_CheckedChanged);
+            //
+            // autoStartTimeLabel
+            //
+            this.autoStartTimeLabel.AutoSize = true;
+            this.autoStartTimeLabel.Location = new System.Drawing.Point(6, 52);
+            this.autoStartTimeLabel.Name = "autoStartTimeLabel";
+            this.autoStartTimeLabel.Size = new System.Drawing.Size(90, 13);
+            this.autoStartTimeLabel.TabIndex = 720;
+            this.autoStartTimeLabel.Text = "Tắt máy lúc:";
+            //
+            // autoStartHoursNumericUpDown
+            //
+            this.autoStartHoursNumericUpDown.Location = new System.Drawing.Point(130, 50);
+            this.autoStartHoursNumericUpDown.Maximum = new decimal(new int[] {
+            23,
+            0,
+            0,
+            0});
+            this.autoStartHoursNumericUpDown.Name = "autoStartHoursNumericUpDown";
+            this.autoStartHoursNumericUpDown.Size = new System.Drawing.Size(45, 20);
+            this.autoStartHoursNumericUpDown.TabIndex = 730;
+            this.autoStartHoursNumericUpDown.Value = new decimal(new int[] {
+            23,
+            0,
+            0,
+            0});
+            //
+            // autoStartColonLabel
+            //
+            this.autoStartColonLabel.AutoSize = true;
+            this.autoStartColonLabel.Location = new System.Drawing.Point(178, 52);
+            this.autoStartColonLabel.Name = "autoStartColonLabel";
+            this.autoStartColonLabel.Size = new System.Drawing.Size(10, 13);
+            this.autoStartColonLabel.TabIndex = 740;
+            this.autoStartColonLabel.Text = ":";
+            //
+            // autoStartMinutesNumericUpDown
+            //
+            this.autoStartMinutesNumericUpDown.Location = new System.Drawing.Point(190, 50);
+            this.autoStartMinutesNumericUpDown.Maximum = new decimal(new int[] {
+            59,
+            0,
+            0,
+            0});
+            this.autoStartMinutesNumericUpDown.Name = "autoStartMinutesNumericUpDown";
+            this.autoStartMinutesNumericUpDown.Size = new System.Drawing.Size(45, 20);
+            this.autoStartMinutesNumericUpDown.TabIndex = 750;
+            this.autoStartMinutesNumericUpDown.Value = new decimal(new int[] {
+            30,
+            0,
+            0,
+            0});
+            //
+            // autoStartInfoLabel
+            //
+            this.autoStartInfoLabel.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.autoStartInfoLabel.Location = new System.Drawing.Point(6, 78);
+            this.autoStartInfoLabel.Name = "autoStartInfoLabel";
+            this.autoStartInfoLabel.Size = new System.Drawing.Size(272, 42);
+            this.autoStartInfoLabel.TabIndex = 760;
+            this.autoStartInfoLabel.Text = "Mỗi lần đăng nhập Windows, ứng dụng tự chạy ngầm dưới khay hệ thống và đếm tới giờ này (vẫn có cảnh báo trước).";
             //
             // Settings
             // 
@@ -1068,6 +1169,10 @@
             this.warningGroupBox.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.warningMinutesNumericUpDown)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.postponeNumericUpDown)).EndInit();
+            this.autoStartGroupBox.ResumeLayout(false);
+            this.autoStartGroupBox.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.autoStartHoursNumericUpDown)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.autoStartMinutesNumericUpDown)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -1086,6 +1191,13 @@
         private System.Windows.Forms.NumericUpDown postponeNumericUpDown;
         private System.Windows.Forms.Label postponeUnitLabel;
         private System.Windows.Forms.Label warningInfoLabel;
+        private System.Windows.Forms.GroupBox autoStartGroupBox;
+        private System.Windows.Forms.CheckBox autoStartCheckBox;
+        private System.Windows.Forms.Label autoStartTimeLabel;
+        private System.Windows.Forms.NumericUpDown autoStartHoursNumericUpDown;
+        private System.Windows.Forms.Label autoStartColonLabel;
+        private System.Windows.Forms.NumericUpDown autoStartMinutesNumericUpDown;
+        private System.Windows.Forms.Label autoStartInfoLabel;
         private System.Windows.Forms.PictureBox titlebarPictureBox;
         private System.Windows.Forms.Label titleLabel;
         private System.Windows.Forms.Label appLabel;
@@ -1151,4 +1263,4 @@
         private System.Windows.Forms.LinkLabel openAppDataLinkLabel;
         private System.Windows.Forms.CheckBox hideTrayIconCheckBox;
     }
-}
+}

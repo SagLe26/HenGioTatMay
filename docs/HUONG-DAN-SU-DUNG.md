@@ -116,7 +116,7 @@ Hộp cảnh báo **không giành bàn phím** – nếu bạn đang gõ dở, c
 
 Ghi chú:
 - Cảnh báo hoạt động **cả khi chạy ẩn** dưới khay hệ thống, và **cả khi bạn đã tắt các thông báo khác**.
-- Nếu bạn đặt hẹn giờ **ngắn hơn** mốc cảnh báo (ví dụ hẹn 3 phút trong khi cảnh báo trước 5 phút), cảnh báo sẽ **không** hiện – vì bạn vừa mới đặt nên đã biết rồi.
+- Nếu bạn đặt hẹn giờ **ngắn hơn** mốc cảnh báo (ví dụ hẹn 3 phút trong khi cảnh báo trước 5 phút), cảnh báo sẽ **không** hiện – vì bạn vừa mới đặt nên đã biết rồi. (Riêng hẹn giờ tự động khi mở máy thì cảnh báo **luôn** hiện.)
 - Nếu bộ hẹn giờ được khóa bằng mật khẩu, nút *Hoãn* và *Hủy* sẽ hỏi mật khẩu trước.
 - Khi đang chơi game toàn màn hình, hộp cảnh báo có thể bị game che, nhưng **âm thanh** và **thông báo Windows** vẫn có.
 
@@ -138,6 +138,7 @@ Ghi chú:
 - **Cảnh báo trước:** bao nhiêu phút (1–120, mặc định **5**).
 - **Phát âm thanh khi cảnh báo.**
 - **Mỗi lần hoãn thêm:** số phút cộng thêm khi bấm *Hoãn* (mặc định **10**).
+- **Tự hẹn giờ mỗi khi mở máy** *(mới ở v1.3.4)*: tích ô *Ngày nào cũng tự tắt máy theo giờ* và chọn giờ (ví dụ 23:30). Từ đó, mỗi lần đăng nhập Windows, ứng dụng tự chạy ngầm dưới khay hệ thống và đếm tới giờ đó, **vẫn có cảnh báo trước** như bình thường. Bỏ tích là tắt. Nếu mở máy khi đã qua giờ hẹn, ứng dụng hẹn sang ngày hôm sau.
 
 **Tab "Nâng cao"**
 - **Cách ép đóng ứng dụng** *(khi không chọn "Nhẹ nhàng")*: `EWX_FORCE` ép đóng tất cả ứng dụng; `EWX_FORCEIFHUNG` chỉ ép đóng ứng dụng bị treo. Không rõ thì để mặc định.
@@ -159,6 +160,9 @@ Tắt máy → *Vào lúc* → 2 giờ 0 phút → để **bật** "Không cho m
 
 **Hẹn giờ tắt máy cho con:**
 Bật *Cài đặt → Nâng cao → Bảo vệ bằng mật khẩu*, rồi hẹn giờ như bình thường và đặt mật khẩu.
+
+**Ngày nào cũng muốn máy tự tắt lúc 23:30:**
+*Cài đặt → Cảnh báo →* tích *Ngày nào cũng tự tắt máy theo giờ* → chọn 23 : 30 → đóng Cài đặt. Hôm nào muốn thức khuya thì bấm *Hủy* hoặc *Hoãn* trên hộp cảnh báo (hoặc chuột phải biểu tượng ở khay hệ thống).
 
 **Đang làm dở thì hộp cảnh báo hiện lên:**
 Bấm **Hoãn thêm 10 phút** (bấm nhiều lần nếu cần) hoặc **Hủy hẹn giờ**.
