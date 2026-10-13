@@ -1026,7 +1026,7 @@
             this.warningInfoLabel.Name = "warningInfoLabel";
             this.warningInfoLabel.Size = new System.Drawing.Size(272, 124);
             this.warningInfoLabel.TabIndex = 690;
-            this.warningInfoLabel.Text = "Khi thời gian còn lại chạm mốc trên, một hộp cảnh báo sẽ hiện nổi trên mọi cửa sổ (kèm thông báo của Windows và âm thanh) để bạn kịp lưu công việc.\r\n\r\nTrong hộp cảnh báo bạn có thể: bấm \"Đã hiểu\", \"Hoãn thêm\" hoặc \"Hủy hẹn giờ\".\r\n\r\nCảnh báo vẫn hoạt động khi bạn đã tắt các thông báo khác.";
+            this.warningInfoLabel.Text = "Khi chạm mốc trên, hộp cảnh báo sẽ hiện nổi trên mọi cửa sổ (kèm thông báo Windows và âm thanh) để bạn kịp lưu công việc. Trong hộp có 3 nút: \"Đã hiểu\", \"Hoãn thêm\", \"Hủy hẹn giờ\".\r\n\r\nCảnh báo vẫn hiện kể cả khi đã tắt các thông báo khác.";
             //
             // autoStartGroupBox
             //
