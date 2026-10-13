@@ -136,6 +136,8 @@ namespace ShutdownTimer.Helpers
             if (Settings.WarningMinutes is null || Settings.WarningMinutes < 1 || Settings.WarningMinutes > 120) { Settings.WarningMinutes = 5; }
             if (Settings.WarningSound is null) { Settings.WarningSound = true; }
             if (Settings.PostponeMinutes is null || Settings.PostponeMinutes < 1 || Settings.PostponeMinutes > 240) { Settings.PostponeMinutes = 10; }
+            if (Settings.AutoStartHours < 0 || Settings.AutoStartHours > 23) { Settings.AutoStartHours = 23; }
+            if (Settings.AutoStartMinutes < 0 || Settings.AutoStartMinutes > 59) { Settings.AutoStartMinutes = 30; }
 
             ExceptionHandler.Log("Settings validated");
         }
@@ -207,6 +209,10 @@ namespace ShutdownTimer.Helpers
         public int? WarningMinutes { get; set; }
         public bool? WarningSound { get; set; }
         public int? PostponeMinutes { get; set; }
+        // background time-of-day timer started on every Windows sign-in
+        public bool AutoStartEnabled { get; set; }
+        public int AutoStartHours { get; set; } = 23;
+        public int AutoStartMinutes { get; set; } = 30;
     }
 
     public class TimerData

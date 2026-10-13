@@ -16,7 +16,7 @@
     <!-- 64-bit process on 64-bit Windows so Program Files / registry are not redirected to the x86 locations -->
     <PlatformTarget>AnyCPU</PlatformTarget>
     <Prefer32Bit>false</Prefer32Bit>
-    <Version>1.3.3</Version>
+    <Version>1.3.4</Version>
     <Product>Hẹn giờ tắt máy - Cài đặt</Product>
     <AssemblyTitle>Cài đặt Hẹn giờ tắt máy</AssemblyTitle>
     <Company>SangLe</Company>
