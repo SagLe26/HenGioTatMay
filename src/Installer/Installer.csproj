@@ -1,0 +1,42 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    Self-contained installer/uninstaller for the Vietnamese build (HenGioTatMay).
+    The built application files are embedded as resources ("payload/<file>"), so the
+    result is a single CaiDat-HenGioTatMay.exe. Build the app first (see build-installer.ps1).
+  -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <RootNamespace>Installer</RootNamespace>
+    <AssemblyName>CaiDat-HenGioTatMay</AssemblyName>
+    <LangVersion>latest</LangVersion>
+    <ApplicationIcon>..\ShutdownTimer\Icons\icon.display.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <AppPayloadDir>..\ShutdownTimer\bin\Release\net48\</AppPayloadDir>
+    <!-- 64-bit process on 64-bit Windows so Program Files / registry are not redirected to the x86 locations -->
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <Prefer32Bit>false</Prefer32Bit>
+    <Version>1.3.3</Version>
+    <Product>Hẹn giờ tắt máy - Cài đặt</Product>
+    <AssemblyTitle>Cài đặt Hẹn giờ tắt máy</AssemblyTitle>
+    <Company>SangLe</Company>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Drawing" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Payload Include="$(AppPayloadDir)HenGioTatMay.exe;$(AppPayloadDir)HenGioTatMay.exe.config;$(AppPayloadDir)*.dll" />
+    <EmbeddedResource Include="@(Payload)" LogicalName="payload/%(Filename)%(Extension)" />
+  </ItemGroup>
+
+  <Target Name="CheckPayload" BeforeTargets="BeforeBuild">
+    <Error Condition="!Exists('$(AppPayloadDir)HenGioTatMay.exe')" Text="App chưa được build. Hãy chạy build-installer.ps1 (hoặc build project ShutdownTimer ở chế độ Release) trước." />
+  </Target>
+</Project>
